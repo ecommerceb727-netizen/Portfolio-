@@ -1,0 +1,59 @@
+@import "tailwindcss";
+
+@theme {
+  --font-display: "Cormorant Garamond", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", ui-sans-serif, system-ui, sans-serif;
+
+  --color-navy: #101A2C;
+  --color-royal: #3157A4;
+  --color-lavender: #E8E5F5;
+  --color-ivory: #FAF8F3;
+  --color-gold: #C9A66B;
+  --color-pure: #FFFFFF;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    scroll-behavior: smooth;
+  }
+
+  h1, h2, h3, .font-display {
+    font-family: var(--font-display);
+  }
+}
+
+/* Subtle architectural grid and silk-dot surface patterns */
+.bg-pattern-navy {
+  background-color: #101A2C;
+  background-image:
+    radial-gradient(circle at 18% 20%, rgba(49, 87, 164, 0.28) 0%, transparent 45%),
+    radial-gradient(circle at 85% 75%, rgba(201, 166, 107, 0.14) 0%, transparent 42%),
+    linear-gradient(to right, rgba(255, 255, 255, 0.03) 1px, transparent 1px),
+    linear-gradient(to bottom, rgba(255, 255, 255, 0.03) 1px, transparent 1px);
+  background-size: 100% 100%, 100% 100%, 72px 72px, 72px 72px;
+}
+
+.bg-pattern-ivory {
+  background-color: #FAF8F3;
+  background-image:
+    radial-gradient(circle at 90% 10%, rgba(201, 166, 107, 0.1) 0%, transparent 40%),
+    radial-gradient(circle at 10% 90%, rgba(49, 87, 164, 0.06) 0%, transparent 40%);
+}
+
+.bg-pattern-lavender {
+  background-color: #E8E5F5;
+  background-image:
+    radial-gradient(circle at 80% 20%, rgba(255, 255, 255, 0.7) 0%, transparent 45%),
+    radial-gradient(circle at 15% 80%, rgba(49, 87, 164, 0.09) 0%, transparent 45%);
+}
+
+/* Reduced motion compliance */
+@media (prefers-reduced-motion: reduce) {
+  *, ::before, ::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
