@@ -12,6 +12,7 @@ import {
 } from 'lucide-react';
 import { motion } from 'motion/react';
 import {
+  buildFacebookHref,
   buildMailtoHref,
   buildWhatsAppHref,
   isValidHttpUrl,
@@ -168,6 +169,9 @@ export function ContactPage({
 
   const whatsappHref = buildWhatsAppHref(studioConfig.whatsappNumber);
   const mailtoHref = buildMailtoHref(studioConfig.email);
+  const facebookProfileName = studioConfig.facebookProfileName.trim() || 'Anna Chris';
+  const hasDirectFacebookUrl = isValidHttpUrl(studioConfig.facebookUrl);
+  const facebookHref = buildFacebookHref(studioConfig.facebookUrl, facebookProfileName);
   const hasFiverr = isValidHttpUrl(studioConfig.fiverrUrl);
   const hasLinkedin = isValidHttpUrl(studioConfig.linkedinUrl);
   const hasInstagram = isValidHttpUrl(studioConfig.instagramUrl);
@@ -533,6 +537,35 @@ export function ContactPage({
                       <Settings2 className="h-4 w-4 text-[#C9A66B]" aria-hidden="true" />
                     </button>
                   )}
+                  {/* Facebook Profile Button */}
+                  <a
+                    href={facebookHref}
+                    target="_blank"
+                    rel="noopener noreferrer"
+                    className="flex items-center justify-between rounded-xl border border-white/25 bg-[#3157A4]/45 px-5 py-4 text-[#FAF8F3] transition-colors hover:border-[#C9A66B] hover:bg-[#3157A4]/75"
+                  >
+                    <div className="flex items-center gap-3 min-w-0">
+                      <svg
+                        viewBox="0 0 24 24"
+                        className="h-5 w-5 shrink-0 text-[#C9A66B]"
+                        fill="currentColor"
+                        aria-hidden="true"
+                      >
+                        <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2V11H7.5v3h2.7v8h3.3z" />
+                      </svg>
+                      <div className="min-w-0">
+                        <p className="text-sm font-semibold">
+                          Contact on Facebook · {facebookProfileName}
+                        </p>
+                        <p className="truncate text-xs text-[#FAF8F3]/75">
+                          {hasDirectFacebookUrl
+                            ? studioConfig.facebookUrl
+                            : `Open Facebook for ${facebookProfileName} (set exact link in Edit Links)`}
+                        </p>
+                      </div>
+                    </div>
+                    <ArrowUpRight className="h-4 w-4 shrink-0" aria-hidden="true" />
+                  </a>
                 </div>
 
                 {/* Social Media Links */}

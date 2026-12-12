@@ -1,5 +1,6 @@
 import { ArrowUpRight, Mail, MessageCircle, Settings2 } from 'lucide-react';
 import {
+  buildFacebookHref,
   buildMailtoHref,
   buildWhatsAppHref,
   isValidHttpUrl,
@@ -21,6 +22,8 @@ export function Footer({
 }: FooterProps) {
   const whatsappHref = buildWhatsAppHref(studioConfig.whatsappNumber);
   const mailtoHref = buildMailtoHref(studioConfig.email);
+  const facebookProfileName = studioConfig.facebookProfileName.trim() || 'Anna Chris';
+  const facebookHref = buildFacebookHref(studioConfig.facebookUrl, facebookProfileName);
   const hasFiverr = isValidHttpUrl(studioConfig.fiverrUrl);
   const hasLinkedin = isValidHttpUrl(studioConfig.linkedinUrl);
   const hasInstagram = isValidHttpUrl(studioConfig.instagramUrl);
@@ -153,6 +156,24 @@ export function Footer({
                     Add Fiverr Profile URL
                   </button>
                 )}
+
+                <a
+                  href={facebookHref}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                  className="flex items-center gap-2 text-[#FAF8F3]/85 transition-colors hover:text-[#C9A66B]"
+                >
+                  <svg
+                    viewBox="0 0 24 24"
+                    className="h-4 w-4 shrink-0 text-[#C9A66B]"
+                    fill="currentColor"
+                    aria-hidden="true"
+                  >
+                    <path d="M13.5 22v-8h2.7l.4-3h-3.1V9.1c0-.9.3-1.5 1.6-1.5h1.7V4.9c-.3 0-1.3-.1-2.5-.1-2.4 0-4.1 1.5-4.1 4.2V11H7.5v3h2.7v8h3.3z" />
+                  </svg>
+                  <span>Facebook · {facebookProfileName}</span>
+                  <ArrowUpRight className="h-3.5 w-3.5" aria-hidden="true" />
+                </a>
 
                 {(hasLinkedin || hasInstagram || hasBehance) && (
                   <div className="flex flex-wrap gap-3 pt-1 text-xs text-[#FAF8F3]/75">

@@ -2,6 +2,8 @@ export interface StudioConfig {
   whatsappNumber: string;
   email: string;
   fiverrUrl: string;
+  facebookProfileName: string;
+  facebookUrl: string;
   linkedinUrl: string;
   instagramUrl: string;
   behanceUrl: string;
@@ -21,6 +23,8 @@ export const DEFAULT_STUDIO_CONFIG: StudioConfig = {
   whatsappNumber: '',
   email: '',
   fiverrUrl: '',
+  facebookProfileName: 'Anna Chris',
+  facebookUrl: '',
   linkedinUrl: '',
   instagramUrl: '',
   behanceUrl: '',
@@ -109,4 +113,15 @@ export function buildMailtoHref(email: string): string | null {
   return `mailto:${trimmed}?subject=${encodeURIComponent(
     'Website Design & Development Inquiry'
   )}`;
+}
+
+export function buildFacebookHref(facebookUrl: string, profileName: string): string {
+  if (isValidHttpUrl(facebookUrl)) {
+    return facebookUrl.trim();
+  }
+  const cleanName = profileName.trim();
+  if (cleanName) {
+    return `https://www.facebook.com/search/people/?q=${encodeURIComponent(cleanName)}`;
+  }
+  return 'https://www.facebook.com/';
 }

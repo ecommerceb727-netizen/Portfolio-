@@ -137,6 +137,44 @@ export function StudioConfigModal({
 
             <div>
               <label
+                htmlFor="cfg-facebook-name"
+                className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]/80"
+              >
+                Facebook Profile Name
+              </label>
+              <input
+                id="cfg-facebook-name"
+                type="text"
+                value={draft.facebookProfileName}
+                onChange={(e) =>
+                  setDraft((prev) => ({ ...prev, facebookProfileName: e.target.value }))
+                }
+                placeholder="Anna Chris"
+                className="mt-1.5 w-full rounded-lg border border-[#101A2C]/20 bg-white px-3.5 py-2.5 text-sm text-[#101A2C] focus:border-[#3157A4] focus:outline-none focus:ring-2 focus:ring-[#3157A4]/20"
+              />
+            </div>
+
+            <div>
+              <label
+                htmlFor="cfg-facebook-url"
+                className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]/80"
+              >
+                Facebook Profile URL
+              </label>
+              <input
+                id="cfg-facebook-url"
+                type="url"
+                value={draft.facebookUrl}
+                onChange={(e) =>
+                  setDraft((prev) => ({ ...prev, facebookUrl: e.target.value }))
+                }
+                placeholder="https://www.facebook.com/your.exact.profile"
+                className="mt-1.5 w-full rounded-lg border border-[#101A2C]/20 bg-white px-3.5 py-2.5 text-sm text-[#101A2C] focus:border-[#3157A4] focus:outline-none focus:ring-2 focus:ring-[#3157A4]/20"
+              />
+            </div>
+
+            <div>
+              <label
                 htmlFor="cfg-linkedin"
                 className="block text-xs font-semibold uppercase tracking-wider text-[#101A2C]/80"
               >
